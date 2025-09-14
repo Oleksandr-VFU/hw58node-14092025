@@ -110,12 +110,13 @@ console.log(`Hash: ${hash}`)
  */
 
 function verifyPassword(inputPassword, storedHash, salt, iterations = 10000, keylen = 64, digest = 'sha512') {
-  // code here
+  const inputHash = generatePasswordHash(inputPassword, salt, iterations, keylen, digest)
+  return inputHash === storedHash
 }
 
 // Застосування функції
-// const inputPassword = 'superSecret123'
-// const isCorrect = verifyPassword(inputPassword, hash, salt)
-// console.log(isCorrect ? 'Пароль вірний.' : 'Пароль невірний.')
+const inputPassword = 'superSecret123'
+const isCorrect = verifyPassword(inputPassword, hash, salt)
+console.log(isCorrect ? 'Пароль вірний.' : 'Пароль невірний.')
 
 export { generateHash, generatePasswordHash, verifyPassword }
