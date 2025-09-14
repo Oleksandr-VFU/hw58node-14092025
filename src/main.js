@@ -25,11 +25,15 @@
  *
  */
 
+import { createHash, pbkdf2Sync, randomBytes } from 'crypto'
+
 function generateHash(input) {
-  // code here
+  const hash = createHash('sha256')
+  hash.update(input)
+  return hash.digest('hex')
 }
 
-// console.log(generateHash('Hello, World!'))
+console.log(generateHash('Hello, World!'))
 
 /*
  *
