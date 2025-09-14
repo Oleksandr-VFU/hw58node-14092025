@@ -66,13 +66,17 @@ console.log(generateHash('Hello, World!'))
  */
 
 function generatePasswordHash(password, salt, iterations = 10000, keylen = 64, digest = 'sha512') {
-  // code here
+  const hash = pbkdf2Sync(password, salt, iterations, keylen, digest)
+  return hash.toString('hex')
 }
 
 // Застосування функції
-// const password = 'superSecret123'
-// const salt = randomBytes(16).toString('hex')
-// const hash = generatePasswordHash(password, salt)
+const password = 'superSecret123'
+const salt = randomBytes(16).toString('hex')
+const hash = generatePasswordHash(password, salt)
+console.log(`Password: ${password}`)
+console.log(`Salt: ${salt}`)
+console.log(`Hash: ${hash}`)
 
 /*
  *
