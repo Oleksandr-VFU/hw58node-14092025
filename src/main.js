@@ -120,3 +120,4 @@ const isCorrect = verifyPassword(inputPassword, hash, salt)
 console.log(isCorrect ? 'Пароль вірний.' : 'Пароль невірний.')
 
 export { generateHash, generatePasswordHash, verifyPassword }
+
